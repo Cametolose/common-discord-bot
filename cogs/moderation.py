@@ -92,7 +92,7 @@ class Moderation(commands.Cog):
         await self._dm_notify(member, "banned", interaction.guild, reason)
         await member.ban(
             reason=f"{interaction.user}: {reason}",
-            delete_message_days=delete_days,
+            delete_message_seconds=delete_days * 24 * 60 * 60,
         )
         await interaction.followup.send(
             embed=em.success("Member Banned", f"**{member}** has been banned.\n**Reason:** {reason}")
